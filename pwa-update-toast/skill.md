@@ -402,6 +402,8 @@ if (reg?.waiting) {
 
 结论：**绕缓存只靠 `fetch(..., { cache: 'no-store' })` 和 `location.reload()`**，永远不要伪造 URL 参数。HTML 靠 `Cache-Control` 重新校验本来就够；真要清缓存就清 Cache Storage / 注销 SW，别动地址栏。
 
+修复落地（onenav，2026-12-05，提交 `c8a6b8c`）：把 `src/lib/update-check.ts` 里的 `reloadWithBuster()` 改成 `reloadApp()`（内部只有 `location.reload()`），两条路径（SKIP_WAITING / 注销 SW + 清缓存）都走它；单测同步改成断言 `reload` 被调用一次、`replace` 一次都没有。排查同类线上症状时，先看地址栏有没有多出 `?_u=` 这类参数——有的话就是还在跑旧实现。
+
 ### 6. 按钮 UI 状态机
 
 `idle → checking → (available | latest | unknown) → applying → reload`
