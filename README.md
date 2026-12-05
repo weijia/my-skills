@@ -83,6 +83,10 @@ my-skills/
 │       ├── MdnsDiscovery.java       # Android NSD 发现（resolve + TXT、排除自身、重扫）
 │       ├── pair-store.js            # 一次性 token 状态机（待审过滤 / CAP / 双 TTL）
 │       └── pair-routes.js           # 数据口申请+轮询、控制口待审+审批、对端请求超时
+├── git-mirror-sync/           ← GitHub 主仓库 + Gitee 镜像同步与排障
+│   ├── SKILL.md               # 先拉后推 / 镜像方向实测 / 降级决策树 / 排查清单
+│   └── templates/
+│       └── sync-guard.ps1     # 拉取推送降级 + 对端头校验脚本
 └── [skill-name]/              ← 更多 skills...
     ├── skill.md
     └── templates/
@@ -108,6 +112,7 @@ my-skills/
 | [go-nats-cluster-mdns](./go-nats-cluster-mdns/skill.md) | 用"route 版 mDNS + 动态 reload"让 NATS 集群自动组网：广播 `_nats-route._tcp` + 系统账号触发 reload（`$SYS.REQ.SERVER.<id>.RELOAD`）+ 换 IP 用 `NotifyIpInterfaceChange` 事件自愈；含 include 相对路径 / `$SYS` 变量 / 主循环 timer 饿死等实测坑 | 让同网段 NATS 节点自动互相发现并加入集群、或节点换 IP 后集群失联时 |
 | [fullstack-test-guard](./fullstack-test-guard/SKILL.md) | 全栈测试盲区守卫：识别离线桩 E2E / 自动建表测试库造成的盲区，补契约、Schema、部署迁移、真实冒烟四层防护 | 补齐/评审测试，或出现「线上报错但测试全绿」时 |
 | [mdns-pairing](./mdns-pairing/skill.md) | 局域网零配置发现 + 配对互认：Android NSD 宣告/发现、一次性 token 人工审批、待审列表与状态口径纪律 | 做局域网自动发现/免输 IP 配对，或出现「能看到设备却配不上」「点允许没反应」时 |
+| [git-mirror-sync](./git-mirror-sync/SKILL.md) | GitHub 主仓库 + Gitee 镜像同步：先拉后推、镜像方向用空提交实测、GitHub 不通时的手动强制同步与双向镜像配置、对端头校验脚本 | 提交/推送代码、跨机器开发、出现 `Recv failure`/443 超时/镜像不同步时 |
 
 ## 如何使用
 
