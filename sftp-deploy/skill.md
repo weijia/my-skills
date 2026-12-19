@@ -56,7 +56,7 @@
           source-path: build/app/outputs/flutter-apk/app-release.apk
           remote-path: /home/github/apps/【项目名】/app-release.apk
           cleanup-old-files: 'true'
-          max-keep-files: 5
+          max-keep-files: 10
 ```
 
 ### 通用 Node.js 项目示例
@@ -80,7 +80,7 @@
           source-path: ./dist/
           remote-path: /var/www/apps/【项目名】/
           cleanup-old-files: 'true'
-          max-keep-files: 5
+          max-keep-files: 10
 ```
 
 ---
@@ -178,7 +178,7 @@ git push origin main
 | `source-path` | ✅ | - | 本地文件或目录路径 |
 | `remote-path` | ✅ | - | 远程目标路径 |
 | `cleanup-old-files` | ⚪ | `true` | 是否清理旧文件 |
-| `max-keep-files` | ⚪ | `5` | 保留最新 N 个文件 |
+| `max-keep-files` | ⚪ | `5`（本 skill 模板统一设为 `10`） | 保留最新 N 个文件 |
 | `debug` | ⚪ | `false` | 调试模式 |
 
 ---

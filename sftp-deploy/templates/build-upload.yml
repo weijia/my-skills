@@ -51,4 +51,4 @@ jobs:
           source-path: ./build/outputs/my-app.apk
           remote-path: /var/www/apps/my-app/my-app.apk
           cleanup-old-files: 'true'
-          max-keep-files: 5
+          max-keep-files: 10

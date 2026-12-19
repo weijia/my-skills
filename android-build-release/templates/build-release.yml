@@ -98,7 +98,7 @@ jobs:
         source-path: app/build/outputs/apk/${{ env.APK_TYPE }}/${{ steps.version.outputs.apk_name }}
         remote-path: /home/github/apps/【项目名】/${{ steps.version.outputs.apk_name }}
         cleanup-old-files: 'true'
-        max-keep-files: 5
+        max-keep-files: 10
 
     # ========== Artifact 上传 ==========
     - name: Upload APK (Artifact)

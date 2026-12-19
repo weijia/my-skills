@@ -238,6 +238,7 @@ jobs:
           webdav-password: ${{ secrets.WEBDAV_PASSWORD }}
           webdav-root: online/${{ github.event.repository.name }}
           source-directory: ./dist
+          keep-versions: '10'
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -258,6 +259,8 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 ```
+
+> WebDAV 上保留多少个历史版本由 `keep-versions` 决定（示例设 `10`，Action 默认 `5`，`0` 关闭清理）；GitHub 侧 artifact 是另一套留存规则（Pages 产物 1 天、普通 `upload-artifact` 90 天），不影响站点本身。详见 `auto-deploy/skill.md` 的「版本自动清理 / GitHub Actions 产物留存」两节。
 
 ---
 

@@ -71,7 +71,7 @@ templates/version.dart              → lib/version.dart（可选）
           source-path: build/app/outputs/flutter-apk/app-release.apk
           remote-path: /home/github/apps/【项目名】/app-release-${{ needs.generate-version.outputs.version_name }}.apk
           cleanup-old-files: 'true'
-          max-keep-files: '5'
+          max-keep-files: '10'
 ```
 
 将 `remote-path` 中的 `【项目名】` 替换为实际项目名。

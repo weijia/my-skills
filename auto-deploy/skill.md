@@ -174,12 +174,25 @@ online/
 
 ### 版本自动清理
 
-Action 会在每次上传前自动检查 `webdav-root` 下的版本目录数量，**超过 5 个时自动删除最旧的版本**。
+Action 会在每次上传前自动检查 `webdav-root` 下的版本目录数量，**超过 `keep-versions`（本模板设为 `10`，Action 内置默认是 `5`）时自动删除最旧的版本**。
 
+- **参数**：`keep-versions: '10'`；设为 `0` 关闭清理
 - **清理范围**：`webdav-root` 下的所有子目录（排除 `latest/`）
 - **排序依据**：目录的创建时间（`creationdate`），无时间信息的排在最前（优先删除）
-- **注意**：`release/` 目录也会被计入版本数量。如果同时有多个时间戳目录 + release，可能触发清理
+- **注意**：`release/` 目录也会被计入版本数量。
 - 清理失败不会阻止上传流程
+
+### GitHub Actions 产物留存（与 WebDAV 版本数无关）
+
+WebDAV 上的版本目录由上面的 `keep-versions` 决定；GitHub 侧另有一套独立的留存规则，别混为一谈：
+
+| 产物 | 默认留存 | 说明 |
+| --- | --- | --- |
+| `actions/upload-pages-artifact` | **1 天** | Pages 产物几分钟后就被 `deploy-pages` 消费，所以默认极短；**重跑一天前的 Pages job 会因 artifact 已过期而失败** |
+| `actions/upload-artifact` | **90 天** | 公开仓库可调 1–90 天，私有仓库 1–400 天；可用 `retention-days` 单次覆盖 |
+
+这两条只影响 Actions 页面上可下载的构建产物，**不影响线上站点**。要在 Pages workflow 里保留更久，需显式传 `retention-days`。
+
 
 ---
 
@@ -409,7 +422,8 @@ const switchLink = computed(() => {
 
 - WebDAV action 使用的是 `weijia/action-upload-webdav@master`，会将 `source-directory` 下的所有文件上传到 `webdav-root` 指定的路径
 - `copy-to-latest` 默认开启，会自动将文件复制到与项目目录同级的 `latest/` 目录
-- 版本自动清理默认保留最新 10 个版本，超出部分按创建时间从旧到新删除
+- 版本自动清理由 `keep-versions` 控制（本模板 `10`，Action 默认 `5`，`0` 关闭），超出部分按创建时间从旧到新删除
+- GitHub 侧 artifact 留存是另一套规则：Pages 产物默认 1 天、普通 `upload-artifact` 默认 90 天，见上文「GitHub Actions 产物留存」
 - 如果项目使用 yarn 而非 npm，将 `npm ci` 改为 `yarn install --frozen-lockfile`，`npm run build` 改为 `yarn build`
 - WebDAV 密码通过 GitHub Secrets 存储，不会暴露在代码或日志中
 - 首次部署前请确保 WebDAV 服务器上 `online/` 目录已存在，否则可能需要手动创建
